@@ -20,9 +20,12 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[GetCollection(
     parameters: [
-        ':property' => new QueryParameter(
+        'title' => new QueryParameter(
             filter: new PartialSearchFilter(),
-            properties: ['title', 'comments.content'],
+        ),
+        'comments.content' => new QueryParameter(
+            filter: new PartialSearchFilter(),
+            property: 'comments.content',
         ),
         'query' => new QueryParameter(
             filter: new FreeTextQueryFilter(new PartialSearchFilter()),
@@ -41,9 +44,13 @@ use Doctrine\ORM\Mapping as ORM;
         'id' => new QueryParameter(
             filter: new RangeFilter(),
         ),
-        'exists[:property]' => new QueryParameter(
+        'exists[content]' => new QueryParameter(
             filter: new ExistsFilter(),
-            properties: ['content', 'comments'],
+            property: 'content',
+        ),
+        'exists[comments]' => new QueryParameter(
+            filter: new ExistsFilter(),
+            property: 'comments',
         ),
         'order[:property]' => new QueryParameter(
             filter: new OrderFilter(),
